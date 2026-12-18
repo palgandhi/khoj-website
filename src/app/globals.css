@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/*
+  KHOJ palette — green-biased neutrals (irrigation), solar gold accent,
+  irrigation teal secondary. Defined on bare :root so the un-stamped
+  system-default state always resolves.
+*/
+:root {
+  --ground: #f6f8f7;
+  --surface: #ffffff;
+  --surface-sunk: #eef2f0;
+  --ink: #111e1a;
+  --ink-soft: #40524c;
+  --ink-faint: #6e817a;
+  --line: #d6deda;
+  --gold: #a96b04;
+  --gold-wash: #fbf2e2;
+  --teal: #14706b;
+  --teal-wash: #e4f0ee;
+  --good: #2e6f3e;
+  --warn: #8a5a08;
+  --crit: #9a3028;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0d1613;
+    --surface: #141f1b;
+    --surface-sunk: #101a17;
+    --ink: #e8efeb;
+    --ink-soft: #afbfb9;
+    --ink-faint: #7e9088;
+    --line: #273531;
+    --gold: #e0a63f;
+    --gold-wash: #1f1a0f;
+    --teal: #4fb3ac;
+    --teal-wash: #0f1f1e;
+    --good: #6fbf80;
+    --warn: #d6a33f;
+    --crit: #e0786c;
+  }
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-sunk: var(--surface-sunk);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-wash: var(--gold-wash);
+  --color-teal: var(--teal);
+  --color-teal-wash: var(--teal-wash);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-crit: var(--crit);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
