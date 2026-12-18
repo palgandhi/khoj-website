@@ -48,23 +48,34 @@ describe("scheme matching", () => {
   it("routes a grid-connected electric farmer away from Component B", () => {
     const r = assess(profile({ pumpType: "electric", gridConnected: true }));
     expect(r.primarySchemeSlug).not.toBe("pm-kusum-b");
-    expect(["pm-kusum-c", "sky-gujarat"]).toContain(r.primarySchemeSlug);
+    expect(r.primarySchemeSlug).toBe("pm-kusum-c");
   });
 
-  it("offers SKY only in Gujarat", () => {
-    const guj = assess(profile({ state: "gujarat", pumpType: "electric", gridConnected: true }));
-    expect(guj.schemes.some((s) => s.slug === "sky-gujarat")).toBe(true);
-
-    const other = assess(profile({ state: "rajasthan", pumpType: "electric", gridConnected: true }));
-    expect(other.schemes.some((s) => s.slug === "sky-gujarat")).toBe(false);
+  it("covers exactly the three PM-KUSUM components and nothing else", () => {
+    const slugs = assess(profile()).schemes.map((s) => s.slug).sort();
+    expect(slugs).toEqual(["pm-kusum-a", "pm-kusum-b", "pm-kusum-c"]);
   });
 
-  it("always offers the support schemes regardless of pump setup", () => {
-    const r = assess(profile({ pumpType: "none", pumpHp: 0 }));
-    const slugs = r.schemes.map((s) => s.slug);
-    expect(slugs).toContain("pm-kisan");
-    expect(slugs).toContain("kisan-credit-card");
-    expect(slugs).toContain("pm-fasal-bima-yojana");
+  it("offers the same three components in every state", () => {
+    const guj = assess(profile({ state: "gujarat" })).schemes.map((s) => s.slug).sort();
+    const other = assess(profile({ state: "rajasthan" })).schemes.map((s) => s.slug).sort();
+    expect(other).toEqual(guj);
+  });
+
+  it("matches Component A only when there is enough owned land", () => {
+    const big = assess(profile({ landAcres: 8, landTenure: "own" }));
+    expect(big.schemes.find((s) => s.slug === "pm-kusum-a")?.eligible).toBe(true);
+
+    const small = assess(profile({ landAcres: 1, landTenure: "own" }));
+    expect(small.schemes.find((s) => s.slug === "pm-kusum-a")?.eligible).toBe(false);
+
+    const rented = assess(profile({ landAcres: 8, landTenure: "rented" }));
+    expect(rented.schemes.find((s) => s.slug === "pm-kusum-a")?.eligible).toBe(false);
+  });
+
+  it("prefers the pump components over Component A for a small diesel farm", () => {
+    const r = assess(profile({ landAcres: 3, pumpType: "diesel", gridConnected: false }));
+    expect(r.primarySchemeSlug).toBe("pm-kusum-b");
   });
 
   it("lists eligible schemes before ineligible ones", () => {
@@ -75,9 +86,10 @@ describe("scheme matching", () => {
     }
   });
 
-  it("drops PM-KISAN eligibility for rented-only land", () => {
+  it("blocks every component when land is rented only", () => {
     const r = assess(profile({ landTenure: "rented" }));
-    expect(r.schemes.find((s) => s.slug === "pm-kisan")?.eligible).toBe(false);
+    expect(r.schemes.find((s) => s.slug === "pm-kusum-a")?.eligible).toBe(false);
+    expect(r.schemes.find((s) => s.slug === "pm-kusum-b")?.eligible).toBe(false);
   });
 });
 

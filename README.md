@@ -12,11 +12,11 @@ End-semester project. Not a government website, and it cannot submit application
 |---|---|---|
 | 1 | Seed dataset | ✅ done |
 | 2 | Scaffold, auth, Firestore rules | ✅ done |
-| 3 | Farm detail form | next |
-| 4 | Rules engine + payback math | |
-| 5 | Dashboard | |
-| 6 | AI explanation layer | |
-| 7 | Scheme guide pages | |
+| 3 | Farm detail form | ✅ done |
+| 4 | Rules engine + payback math | ✅ done |
+| 5 | Dashboard | ✅ done |
+| 6 | AI explanation layer | ✅ done |
+| 7 | Scheme guide pages | ✅ done |
 | 8 | Polish, disclaimers, demo profiles | |
 
 ## Running it
@@ -120,7 +120,30 @@ scripts/                  seed builder
 firestore.rules           the access boundary
 ```
 
-## Scope
+## Scope: PM-KUSUM only
+
+The app covers **PM-KUSUM and nothing else**, across all three components:
+
+- **Component A** — a 500 kW to 2 MW solar plant on barren or fallow land, with the
+  power sold to the DISCOM. Nothing to do with irrigation.
+- **Component B** — a new standalone off-grid solar pump, for diesel users and farms
+  with no reliable supply.
+- **Component C** — solar panels added to an existing grid-connected electric pump,
+  with surplus exported.
+
+### The March 2027 date
+
+The most common misunderstanding about this scheme, and the app says so on every
+component page: **31 March 2027 does not reopen applications.** It is the completion
+deadline for projects already sanctioned — those with a PPA or notice to proceed
+issued on or before 31 December 2025. Financial closure for Components A and C was
+separately extended to 31 December 2026 (MNRE office memorandum, 25 November 2026),
+and MNRE has stated there will be no extension beyond 31 March 2027. The next
+application window depends on PM-KUSUM 2.0, which has not yet gone to Cabinet.
+
+Dates live in `src/lib/schemes/status.ts`. Re-check them before each submission.
+
+## Limits
 
 KHOJ does not submit applications — it guides farmers to their state nodal agency
 (GEDA in Gujarat). All figures are indicative estimates, labelled as such.

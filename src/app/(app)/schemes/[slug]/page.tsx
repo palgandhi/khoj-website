@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Notice } from "@/components/ui/notice";
-import { allSchemes, getScheme } from "@/lib/schemes";
+import { KUSUM_TIMELINE_FACTS, allSchemes, getScheme } from "@/lib/schemes";
 
 export function generateStaticParams() {
   return allSchemes.map((s) => ({ slug: s.slug }));
@@ -32,7 +32,7 @@ export default async function SchemePage({ params }: { params: Promise<{ slug: s
   return (
     <>
       <PageHeader
-        eyebrow={scheme.level === "state" ? "Gujarat state scheme" : "Central scheme"}
+        eyebrow={`PM-KUSUM · Component ${scheme.component}`}
         title={scheme.name}
         lede={scheme.tagline}
         actions={
@@ -40,7 +40,7 @@ export default async function SchemePage({ params }: { params: Promise<{ slug: s
             href="/schemes"
             className="inline-flex items-center rounded-sm border border-line bg-surface px-4 py-2 text-sm hover:bg-surface-sunk"
           >
-            All schemes
+            All components
           </Link>
         }
       />
@@ -113,6 +113,21 @@ export default async function SchemePage({ params }: { params: Promise<{ slug: s
           <Card>
             <CardTitle>How long it takes</CardTitle>
             <p className="text-sm text-ink-soft">{scheme.timeline}</p>
+          </Card>
+
+          <Card>
+            <CardTitle hint="Current as of December 2026">Key dates</CardTitle>
+            <ul className="flex flex-col">
+              {KUSUM_TIMELINE_FACTS.map((f) => (
+                <li
+                  key={f.date}
+                  className="flex flex-col gap-0.5 border-b border-line py-2.5 first:pt-0 last:border-none last:pb-0"
+                >
+                  <span className="font-mono text-xs tabular-nums text-gold">{f.date}</span>
+                  <span className="text-xs text-ink-soft">{f.what}</span>
+                </li>
+              ))}
+            </ul>
           </Card>
 
           <Card>

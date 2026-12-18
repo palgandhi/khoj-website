@@ -69,7 +69,7 @@ export function DashboardView() {
           <CardTitle>Nothing here yet</CardTitle>
           <p className="text-ink-soft">
             Fill in your farm details and we will tell you whether a solar pump makes sense, what it costs
-            after subsidy, and which schemes you qualify for.
+            after subsidy, and which PM-KUSUM component fits.
           </p>
           <Link
             href="/onboarding"

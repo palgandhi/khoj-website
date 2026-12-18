@@ -10,8 +10,8 @@ export function SchemeList({ schemes }: { schemes: SchemeMatch[] }) {
 
   return (
     <Card>
-      <CardTitle hint={`${eligible.length} of ${schemes.length} match your details`}>
-        Schemes for you
+      <CardTitle hint={`${eligible.length} of ${schemes.length} components match your details`}>
+        Which PM-KUSUM component fits
       </CardTitle>
 
       <ul className="flex flex-col divide-y divide-line">

@@ -8,6 +8,8 @@ export type Scheme = {
   slug: string;
   name: string;
   shortName: string;
+  /** Which PM-KUSUM component this is. */
+  component: "A" | "B" | "C";
   category: SchemeCategory;
   /** Central scheme, or a state scheme keyed to a state config. */
   level: "central" | "state";

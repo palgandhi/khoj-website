@@ -35,8 +35,7 @@ export default function Home() {
               Should a solar pump make sense for your farm?
             </h1>
             <p className="max-w-xl text-lg text-ink-soft">
-              Enter your land and pump details. KHOJ tells you which schemes you qualify for, what a system
-              costs after subsidy, roughly when it pays back, and exactly where to apply in your state.
+              Enter your land and pump details. KHOJ tells you which part of PM-KUSUM fits your farm, what a system costs after subsidy, roughly when it pays back, and exactly where to apply in your state.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -93,7 +92,7 @@ export default function Home() {
             {
               n: "03",
               t: "You get a straight answer",
-              d: "Whether it is worth it, which schemes fit, what documents to gather, and which office actually takes your application.",
+              d: "Whether it is worth it, which component fits, what documents to gather, and which office actually takes your application.",
             },
           ].map((s) => (
             <div key={s.n} className="flex flex-col gap-3">

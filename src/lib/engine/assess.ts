@@ -14,7 +14,7 @@ export function assess(profile: FarmProfile): Assessment {
   const state = getStateConfig(profile.state);
   const payback = estimatePayback(profile, state);
 
-  const schemes: SchemeMatch[] = schemesForState(state.key)
+  const schemes: SchemeMatch[] = schemesForState()
     .map((scheme) => {
       const m = scheme.matches(profile);
       return {
@@ -30,10 +30,9 @@ export function assess(profile: FarmProfile): Assessment {
     // Eligible first, then by score.
     .sort((a, b) => Number(b.eligible) - Number(a.eligible) || b.score - a.score);
 
-  const solarMatches = schemes.filter(
-    (s) => ["pm-kusum-b", "pm-kusum-c", "sky-gujarat"].includes(s.slug) && s.eligible,
-  );
-  const primary = solarMatches[0] ?? null;
+  // All three components are solar, so the best eligible match is simply the
+  // highest-scoring eligible scheme.
+  const primary = schemes.find((s) => s.eligible) ?? null;
 
   const { verdict, headline, reasoning } = judge(profile, payback, primary);
 
@@ -77,7 +76,7 @@ function buildChecks(profile: FarmProfile, slug: string, eligible: boolean) {
     {
       label: "Land ownership proof",
       passed: profile.hasLandProof,
-      blocking: slug.startsWith("pm-kusum") || slug === "sky-gujarat",
+      blocking: true,
       detail: profile.hasLandProof
         ? "You have a land record in your name."
         : "You will need a land record (7/12 in Gujarat) in your name.",
@@ -92,7 +91,7 @@ function buildChecks(profile: FarmProfile, slug: string, eligible: boolean) {
     },
   ];
 
-  if (slug === "pm-kusum-c" || slug === "sky-gujarat") {
+  if (slug === "pm-kusum-c") {
     checks.push({
       label: "Existing grid connection",
       passed: profile.gridConnected && profile.pumpType === "electric",
@@ -101,6 +100,24 @@ function buildChecks(profile: FarmProfile, slug: string, eligible: boolean) {
         profile.gridConnected && profile.pumpType === "electric"
           ? "You have a working electric pump to solarise."
           : "This scheme solarises an existing grid-connected electric pump.",
+    });
+  }
+
+  if (slug === "pm-kusum-a") {
+    checks.push({
+      label: "Enough spare land",
+      passed: profile.landAcres >= 2,
+      blocking: true,
+      detail:
+        profile.landAcres >= 2
+          ? "You have enough area for a small plant, subject to a site check."
+          : "Component A normally needs 4 to 5 acres per MW, with 500 kW the smallest plant allowed.",
+    });
+    checks.push({
+      label: "Near a substation",
+      passed: true,
+      blocking: false,
+      detail: "The land should sit within about 5 km of a DISCOM substation. Confirm this locally.",
     });
   }
 

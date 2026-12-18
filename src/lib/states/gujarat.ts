@@ -60,7 +60,7 @@ export const gujarat: StateConfig = {
   tariffRsPerUnit: { low: 5.07, typical: 6.44, high: 7.92 },
   dieselPriceRsPerLitre: 92,
 
-  stateSchemeSlugs: ["sky-gujarat"],
+  stateSchemeSlugs: [],
 
   sourceNote:
     "Figures reflect PM-KUSUM Component-B benchmark rates and the tariff band " +

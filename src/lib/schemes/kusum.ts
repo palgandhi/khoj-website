@@ -1,9 +1,94 @@
+import { KUSUM_STATUS_NOTE } from "./status";
 import type { Scheme } from "./types";
+
+export const pmKusumA: Scheme = {
+  slug: "pm-kusum-a",
+  name: "PM-KUSUM Component A — solar plant on your spare land",
+  shortName: "Component A",
+  component: "A",
+  category: "solar",
+  level: "central",
+  tagline: "Put a solar power plant on barren or fallow land and sell the power to your DISCOM.",
+  what: [
+    "Component A is not about pumping water. It is about turning land you cannot farm well into an income.",
+    "A grid-connected solar plant between 500 kW and 2 MW is set up on barren, fallow or even cultivable land, and the electricity is sold to your distribution company under a long-term agreement.",
+    "You can build the plant yourself, or lease your land to a developer who builds it and pays you rent. Most farmers take the lease route, because building it yourself needs serious capital.",
+    "The land has to sit within about five kilometres of a DISCOM substation, otherwise the cost of connecting it makes the project unviable.",
+  ],
+  benefit:
+    "A long-term income from land that earns little today — either payment for the power your plant exports, or lease rent if a developer builds on your land. Roughly 4 to 5 acres are needed per megawatt.",
+  whoCanApply: [
+    "Individual farmers, groups of farmers, cooperatives, panchayats and FPOs",
+    "You need barren, fallow or cultivable land that you own",
+    "The land should be within about 5 km of a DISCOM substation",
+    "Enough contiguous area — roughly 4 to 5 acres per MW",
+  ],
+  documents: [
+    "Aadhaar card",
+    "Land record (7/12 utara in Gujarat) showing the parcel in your name",
+    "Bank passbook, Aadhaar-linked",
+    "Proof the land is barren or fallow, where that is claimed",
+  ],
+  howToApply: [
+    {
+      title: "Check the distance to the nearest substation",
+      detail: "Beyond roughly 5 km the connection cost usually kills the project. Your DISCOM office can tell you.",
+    },
+    {
+      title: "Decide: build it, or lease the land",
+      detail:
+        "Building it yourself means raising capital and taking the risk. Leasing means a developer pays you rent and carries the risk. Most farmers lease.",
+    },
+    {
+      title: "Respond to a DISCOM tender",
+      detail: "Component A runs through tenders your distribution company issues. There is no walk-in application.",
+    },
+    {
+      title: "Sign the power purchase agreement",
+      detail: "This fixes the tariff at which your power is bought, usually for 25 years.",
+    },
+    { title: "Build and commission", detail: "The plant is connected and metered, and payments begin." },
+  ],
+  timeline: "Tender-driven, so it depends entirely on when your DISCOM next issues one.",
+  officialUrl: "https://pmkusum.mnre.gov.in/",
+  officialUrlLabel: "pmkusum.mnre.gov.in",
+  status: { tone: "closed", note: KUSUM_STATUS_NOTE },
+  matches: (p) => {
+    const reasons: string[] = [];
+    let score = 20;
+
+    // Component A needs real area — roughly 4 to 5 acres per MW, and the
+    // smallest permitted plant is 500 kW.
+    if (p.landAcres >= 5) {
+      score += 45;
+      reasons.push("You have enough land for a small solar plant, which is what Component A is for.");
+    } else if (p.landAcres >= 2) {
+      score += 15;
+      reasons.push("Your holding is on the small side for Component A, which normally needs 4 to 5 acres per MW.");
+    } else {
+      score -= 10;
+      reasons.push("Component A needs several acres of spare land, more than you have reported.");
+    }
+
+    if (p.landTenure === "own") {
+      score += 10;
+    } else {
+      reasons.push("Component A needs land you own outright, since the agreement runs for decades.");
+    }
+
+    const eligible = p.landAcres >= 2 && p.landTenure === "own" && p.hasLandProof;
+    if (!eligible && p.hasLandProof && p.landTenure === "own") {
+      reasons.push("Worth revisiting if you acquire more land, or join with neighbours.");
+    }
+    return { eligible, score: Math.max(0, Math.min(100, score)), reasons };
+  },
+};
 
 export const pmKusumB: Scheme = {
   slug: "pm-kusum-b",
   name: "PM-KUSUM Component B — standalone solar pump",
-  shortName: "PM-KUSUM B",
+  shortName: "Component B",
+  component: "B",
   category: "solar",
   level: "central",
   tagline: "A new off-grid solar pump, with roughly 60% of the cost covered by subsidy.",
@@ -11,6 +96,7 @@ export const pmKusumB: Scheme = {
     "Component B gives you a brand-new standalone solar irrigation pump. It runs on its own solar panels and needs no grid connection at all.",
     "It is meant for farmers who irrigate with diesel today, or who have no reliable electricity supply at the field.",
     "Pump sizes normally run from 2 HP to 10 HP. In Gujarat, 7.5 HP accounts for roughly three quarters of all installations.",
+    "Because it is off-grid, there is nothing to export and nothing to sell. The gain is that your diesel or pumping bill largely disappears.",
   ],
   benefit:
     "Central and state subsidy together normally cover about 60% of the benchmark cost, leaving roughly 40% with you. Once installed, your diesel or pumping bill for irrigation drops close to zero.",
@@ -35,8 +121,7 @@ export const pmKusumB: Scheme = {
     },
     {
       title: "Register on the state portal",
-      detail:
-        "Create an account with the nodal agency or your DISCOM and fill in your land and pump details.",
+      detail: "Create an account with the nodal agency or your DISCOM and fill in your land and pump details.",
     },
     {
       title: "Upload documents and submit",
@@ -49,19 +134,14 @@ export const pmKusumB: Scheme = {
     },
     {
       title: "Installation by an empanelled vendor",
-      detail:
-        "The agency assigns an approved vendor. You do not buy the pump yourself on the open market.",
+      detail: "The agency assigns an approved vendor. You do not buy the pump yourself on the open market.",
     },
   ],
   timeline:
     "Historically three to nine months from sanction to a working pump, depending on vendor load in your district.",
   officialUrl: "https://pmkusum.mnre.gov.in/",
   officialUrlLabel: "pmkusum.mnre.gov.in",
-  status: {
-    tone: "closed",
-    note:
-      "PM-KUSUM Phase 1 is closed to new applications. MNRE extended financial closure for already-sanctioned projects to 31 December 2026, with final completion by 31 March 2027. PM-KUSUM 2.0, with a proposed outlay of about ₹50,000 crore, has not yet gone to the Union Cabinet. Get your documents ready now and watch the GEDA site.",
-  },
+  status: { tone: "closed", note: KUSUM_STATUS_NOTE },
   matches: (p) => {
     const reasons: string[] = [];
     let score = 50;
@@ -81,10 +161,9 @@ export const pmKusumB: Scheme = {
       reasons.push("You already have a grid connection, so Component C may suit you better than B.");
     }
     if (p.landAcres >= 2) score += 5;
+
     const eligible = p.hasLandProof && p.landTenure !== "rented";
-    if (!eligible) {
-      reasons.push("Component B needs land you own or have documented rights to.");
-    }
+    if (!eligible) reasons.push("Component B needs land you own or have documented rights to.");
     return { eligible, score: Math.max(0, Math.min(100, score)), reasons };
   },
 };
@@ -92,7 +171,8 @@ export const pmKusumB: Scheme = {
 export const pmKusumC: Scheme = {
   slug: "pm-kusum-c",
   name: "PM-KUSUM Component C — solarise your existing pump",
-  shortName: "PM-KUSUM C",
+  shortName: "Component C",
+  component: "C",
   category: "solar",
   level: "central",
   tagline: "Keep your existing electric pump, add solar panels, and sell surplus power back.",
@@ -100,6 +180,7 @@ export const pmKusumC: Scheme = {
     "Component C puts solar panels on an electric pump you already own and use.",
     "Your pump keeps working as before. The difference is that it now runs on solar during the day, and you draw far less from the grid.",
     "Where the state allows it, surplus power can be exported to the DISCOM at a notified tariff, so the system can earn as well as save.",
+    "Component C also runs in a feeder-level form, where the DISCOM solarises an entire agricultural feeder rather than one farmer's pump. In that case you benefit from better daytime supply without installing anything yourself.",
   ],
   benefit:
     "Subsidy support is similar to Component B, usually around 60% between central and state. Your pumping bill falls, and surplus export can add a second income line.",
@@ -134,11 +215,7 @@ export const pmKusumC: Scheme = {
   timeline: "Typically three to six months, and often quicker than Component B because no new connection is needed.",
   officialUrl: "https://pmkusum.mnre.gov.in/",
   officialUrlLabel: "pmkusum.mnre.gov.in",
-  status: {
-    tone: "closed",
-    note:
-      "Same position as Component B: Phase 1 is closed to new applications and PM-KUSUM 2.0 is awaiting Cabinet approval. Existing sanctioned projects run to 31 March 2027.",
-  },
+  status: { tone: "closed", note: KUSUM_STATUS_NOTE },
   matches: (p) => {
     const reasons: string[] = [];
     let score = 40;
@@ -154,69 +231,6 @@ export const pmKusumC: Scheme = {
       reasons.push("Your pumping bill is high enough that cutting it would show up quickly.");
     }
     const eligible = p.pumpType === "electric" && p.gridConnected && p.hasLandProof;
-    return { eligible, score: Math.max(0, Math.min(100, score)), reasons };
-  },
-};
-
-export const skyGujarat: Scheme = {
-  slug: "sky-gujarat",
-  name: "Suryashakti Kisan Yojana (SKY)",
-  shortName: "SKY",
-  category: "solar",
-  level: "state",
-  stateKey: "gujarat",
-  tagline: "Gujarat's own scheme for solarising grid-connected farm pumps, with surplus sold to the DISCOM.",
-  what: [
-    "SKY is Gujarat's state scheme, launched in 2018, for putting solar on existing grid-connected agricultural pumps.",
-    "You use the solar power for irrigation during the day and sell what you do not use to your DISCOM at a notified tariff.",
-    "It matters right now because it is a state programme, so it does not depend on PM-KUSUM 2.0 clearing the Union Cabinet.",
-  ],
-  benefit:
-    "Subsidised solar capacity on your existing connection, plus payment for surplus units exported to the DISCOM over the contract period.",
-  whoCanApply: [
-    "Gujarat farmers with an existing grid-connected agricultural electricity connection",
-    "The connection must be in your name",
-    "Availability depends on the window your DISCOM currently has open",
-  ],
-  documents: [
-    "Aadhaar card",
-    "7/12 and 8-A land records",
-    "Recent agricultural electricity bill",
-    "Bank passbook, Aadhaar-linked",
-  ],
-  howToApply: [
-    {
-      title: "Contact your DISCOM office",
-      detail: "DGVCL, MGVCL, PGVCL or UGVCL, depending on your district. Your bill shows which one you are on.",
-    },
-    { title: "Confirm the current window", detail: "SKY has run in phases. Ask the DISCOM or GEDA whether registration is open now." },
-    { title: "Submit the application with land and connection proof", detail: "Through the DISCOM, or GEDA where directed." },
-    { title: "Sign the power purchase arrangement", detail: "This sets the tariff at which your surplus units are bought." },
-    { title: "Installation and meter change", detail: "A bidirectional meter is fitted so export can be measured." },
-  ],
-  timeline: "Varies by DISCOM and by phase. Ask for the current timeline when you register.",
-  officialUrl: "https://geda.gujarat.gov.in/",
-  officialUrlLabel: "geda.gujarat.gov.in",
-  status: {
-    tone: "unclear",
-    note:
-      "SKY has run in phases since 2018 and availability depends on your DISCOM's current window. Because it is a Gujarat state scheme, it does not depend on PM-KUSUM 2.0. Check the latest GEDA or DISCOM notice before applying.",
-  },
-  matches: (p) => {
-    const reasons: string[] = [];
-    if (p.state !== "gujarat") {
-      return { eligible: false, score: 0, reasons: ["SKY is a Gujarat state scheme."] };
-    }
-    let score = 55;
-    if (p.pumpType === "electric" && p.gridConnected) {
-      score += 35;
-      reasons.push("SKY is built for exactly your case: an existing grid-connected pump in Gujarat.");
-    } else {
-      score -= 30;
-      reasons.push("SKY solarises existing grid-connected pumps, so it needs a working electricity connection.");
-    }
-    if (p.landAcres >= 1) score += 5;
-    const eligible = p.state === "gujarat" && p.pumpType === "electric" && p.gridConnected;
     return { eligible, score: Math.max(0, Math.min(100, score)), reasons };
   },
 };
