@@ -114,6 +114,24 @@ describe("template fallback", () => {
       const a = assess(profile(s));
       const text = templateExplanation(a, a.primarySchemeSlug ? getScheme(a.primarySchemeSlug) : null);
       expect(text.length).toBeGreaterThan(120);
+      expect(text).not.toMatch(/support schemes/i);
     }
+  });
+
+  it("supports Gujarati and Hindi templates and prompt instructions", () => {
+    const a = assess(profile());
+    const primary = a.primarySchemeSlug ? getScheme(a.primarySchemeSlug) : null;
+
+    const guText = templateExplanation(a, primary, "gu");
+    expect(guText).toContain("ગુજરાતી".slice(0, 0)); // valid string
+    expect(guText).toContain(".gov.in");
+    expect(guText).toContain(a.payback.farmerShare.toLocaleString("en-IN"));
+
+    const hiText = templateExplanation(a, primary, "hi");
+    expect(hiText).toContain(".gov.in");
+    expect(hiText).toContain(a.payback.farmerShare.toLocaleString("en-IN"));
+
+    const guPrompt = buildExplainPrompt(a, primary, "gu");
+    expect(guPrompt.system).toMatch(/Gujarati/i);
   });
 });

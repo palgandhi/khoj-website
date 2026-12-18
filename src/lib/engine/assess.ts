@@ -156,7 +156,7 @@ function judge(
 
   if (!primary) {
     reasoning.push(
-      "Your current setup does not match the solar pump schemes we check. The support schemes below are still worth applying for.",
+      "Your current land and pump setup does not match PM-KUSUM Components A, B, or C right now.",
     );
     return {
       verdict: "weak",

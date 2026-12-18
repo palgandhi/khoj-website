@@ -2,6 +2,8 @@
 
 import type { ReactNode } from "react";
 
+import { useLanguage } from "@/lib/i18n/context";
+
 export function Field({
   label,
   hint,
@@ -81,7 +83,7 @@ export function NumberInput({
         id={id}
         type="number"
         inputMode="decimal"
-        className={`${controlClass} ${suffix ? "pr-16" : ""}`}
+        className={`${controlClass} ${suffix ? "pr-24" : ""}`}
         value={value}
         min={min}
         max={max}
@@ -118,7 +120,7 @@ export function Choice<T extends string>({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(o.value)}
-            className={`flex flex-col gap-0.5 rounded-sm border px-3 py-2.5 text-left text-sm transition-colors ${
+            className={`flex cursor-pointer flex-col gap-0.5 rounded-sm border px-3.5 py-3 text-left text-sm transition-colors ${
               active
                 ? "border-teal bg-teal-wash font-medium text-ink"
                 : "border-line bg-surface text-ink-soft hover:border-ink-faint"
@@ -134,13 +136,14 @@ export function Choice<T extends string>({
 }
 
 export function YesNo({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
+  const { t } = useLanguage();
   return (
     <Choice<"yes" | "no">
       value={value ? "yes" : "no"}
       onChange={(v) => onChange(v === "yes")}
       options={[
-        { value: "yes", label: "Yes" },
-        { value: "no", label: "No" },
+        { value: "yes", label: t.common.yes },
+        { value: "no", label: t.common.no },
       ]}
     />
   );

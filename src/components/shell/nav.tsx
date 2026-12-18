@@ -3,18 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/onboarding", label: "Farm details" },
-  { href: "/schemes", label: "PM-KUSUM" },
-  { href: "/data", label: "Data" },
-] as const;
+import { useLanguage } from "@/lib/i18n/context";
 
 export function Nav() {
   const pathname = usePathname();
+  const { t } = useLanguage();
+
+  const links = [
+    { href: "/dashboard", label: t.nav.dashboard },
+    { href: "/onboarding", label: t.nav.onboarding },
+    { href: "/schemes", label: t.nav.schemes },
+    { href: "/data", label: t.nav.data },
+  ] as const;
 
   return (
-    <nav className="flex items-center gap-1" aria-label="Main">
+    <nav className="flex flex-wrap items-center gap-1" aria-label="Main">
       {links.map((l) => {
         const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
         return (

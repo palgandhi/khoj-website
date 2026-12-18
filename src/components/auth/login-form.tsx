@@ -8,45 +8,41 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { useAuth } from "@/lib/firebase/auth-context";
 import { isFirebaseConfigured, missingFirebaseKeys } from "@/lib/firebase/config";
+import { useLanguage } from "@/lib/i18n/context";
+import type { Messages } from "@/lib/i18n";
 
 type Mode = "signin" | "signup";
 
-/** Turn Firebase error codes into something a farmer can act on. */
-function readableError(err: unknown): string {
+function readableError(err: unknown, errors: Messages["login"]["errors"]): string {
   if (err instanceof FirebaseError) {
     switch (err.code) {
       case "auth/invalid-email":
-        return "That email address is not valid.";
+        return errors.invalidEmail;
       case "auth/invalid-credential":
       case "auth/wrong-password":
       case "auth/user-not-found":
-        return "Email or password is incorrect. Check both and try again.";
+        return errors.wrongCreds;
       case "auth/email-already-in-use":
-        return "An account already exists with this email. Sign in instead.";
+        return errors.emailInUse;
       case "auth/weak-password":
-        return "Password must be at least 6 characters.";
+        return errors.weakPassword;
       case "auth/popup-closed-by-user":
-        return "Google sign-in was closed before it finished.";
+        return errors.popupClosed;
       case "auth/popup-blocked":
-        return "Your browser blocked the Google sign-in window. Allow pop-ups and try again.";
+        return errors.popupBlocked;
       case "auth/operation-not-allowed":
-        return "This sign-in method is not enabled in the Firebase console yet.";
+        return errors.opNotAllowed;
       case "auth/configuration-not-found":
-        // Authentication has never been initialised for the project. The config
-        // is fine — the service itself does not exist yet.
-        return (
-          "Authentication is not set up for this Firebase project yet. In the Firebase " +
-          "Console, open Authentication → Get started, then enable Email/Password and Google."
-        );
+        return errors.configNotFound;
       case "auth/unauthorized-domain":
-        return "This domain is not in the Firebase authorised domains list. Add it under Authentication → Settings.";
+        return errors.unauthDomain;
       case "auth/network-request-failed":
-        return "Could not reach Firebase. Check your internet connection.";
+        return errors.network;
       default:
-        return `Sign-in failed (${err.code}).`;
+        return `${errors.fallback} (${err.code})`;
     }
   }
-  return "Something went wrong. Try again.";
+  return errors.fallback;
 }
 
 const inputClass =
@@ -56,6 +52,7 @@ const inputClass =
 export function LoginForm() {
   const router = useRouter();
   const { signIn, signUp, signInWithGoogle } = useAuth();
+  const { t } = useLanguage();
 
   const [mode, setMode] = useState<Mode>("signin");
   const [name, setName] = useState("");
@@ -73,7 +70,7 @@ export function LoginForm() {
       await fn();
       router.push("/onboarding");
     } catch (err) {
-      setError(readableError(err));
+      setError(readableError(err, t.login.errors));
     } finally {
       setBusy(false);
     }
@@ -81,14 +78,11 @@ export function LoginForm() {
 
   if (!configured) {
     return (
-      <Notice tone="warn" label="Setup needed">
-        <p className="mb-2">
-          Firebase is not configured yet, so sign-in is disabled. Copy{" "}
-          <code className="font-mono text-xs">.env.example</code> to{" "}
-          <code className="font-mono text-xs">.env.local</code> and fill in the values from your
-          Firebase project settings, then restart the dev server.
+      <Notice tone="warn" label={t.login.setupTitle}>
+        <p className="mb-2">{t.login.setupBody}</p>
+        <p className="font-mono text-xs text-ink-soft">
+          {t.login.setupMissing} {missingFirebaseKeys().join(", ")}
         </p>
-        <p className="font-mono text-xs text-ink-soft">Missing: {missingFirebaseKeys().join(", ")}</p>
       </Notice>
     );
   }
@@ -107,7 +101,7 @@ export function LoginForm() {
         {mode === "signup" ? (
           <div className="flex flex-col gap-1.5">
             <label htmlFor="name" className="text-sm font-medium">
-              Your name
+              {t.login.yourName}
             </label>
             <input
               id="name"
@@ -115,7 +109,7 @@ export function LoginForm() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoComplete="name"
-              placeholder="Rameshbhai Patel"
+              placeholder={t.login.namePlaceholder}
               required
             />
           </div>
@@ -123,7 +117,7 @@ export function LoginForm() {
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="email" className="text-sm font-medium">
-            Email
+            {t.login.email}
           </label>
           <input
             id="email"
@@ -132,14 +126,14 @@ export function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
-            placeholder="you@example.com"
+            placeholder={t.login.emailPlaceholder}
             required
           />
         </div>
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="password" className="text-sm font-medium">
-            Password
+            {t.login.password}
           </label>
           <input
             id="password"
@@ -148,44 +142,48 @@ export function LoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete={mode === "signin" ? "current-password" : "new-password"}
-            placeholder={mode === "signup" ? "At least 6 characters" : ""}
+            placeholder={mode === "signup" ? t.login.passwordPlaceholder : ""}
             minLength={6}
             required
           />
         </div>
 
         {error ? (
-          <Notice tone="error" label="Could not sign in">
+          <Notice tone="error" label={t.login.errorTitle}>
             {error}
           </Notice>
         ) : null}
 
         <Button type="submit" disabled={busy}>
-          {busy ? "Working…" : mode === "signin" ? "Sign in" : "Create account"}
+          {busy
+            ? t.common.working
+            : mode === "signin"
+              ? t.login.signInBtn
+              : t.login.createAccountBtn}
         </Button>
       </form>
 
       <div className="flex items-center gap-3 text-xs text-ink-faint">
         <span className="h-px flex-1 bg-line" />
-        or
+        {t.common.or}
         <span className="h-px flex-1 bg-line" />
       </div>
 
       <Button variant="secondary" disabled={busy} onClick={() => void run(signInWithGoogle)}>
-        Continue with Google
+        {t.login.googleBtn}
       </Button>
 
       <p className="text-sm text-ink-soft">
-        {mode === "signin" ? "No account yet? " : "Already have an account? "}
+        {mode === "signin" ? `${t.login.noAccount} ` : `${t.login.hasAccount} `}
         <button
           type="button"
-          className="text-teal underline underline-offset-2"
+          className="cursor-pointer text-teal underline underline-offset-2"
           onClick={() => {
             setMode(mode === "signin" ? "signup" : "signin");
             setError(null);
           }}
         >
-          {mode === "signin" ? "Create one" : "Sign in"}
+          {mode === "signin" ? t.login.switchCreate : t.login.switchSignIn}
         </button>
       </p>
     </div>

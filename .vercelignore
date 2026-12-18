@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.env*
+.firebase
+venv
+__pycache__
+BeneficiaryList_*.csv
+KHOJ_Farmer_Final_DATA_with_Graphs.xlsx
+data/seed/khoj_seed_farmers.csv
+data/seed/khoj_seed_farmers.ndjson
+data/seed/sample
+data/fixtures/test-accounts.json
