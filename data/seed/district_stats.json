@@ -1,0 +1,894 @@
+{
+  "AHMADABAD": {
+    "installations": 15,
+    "female_share": 0.467,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 11,
+      "10.0": 3,
+      "5.0": 1
+    },
+    "median_land_acres": 3.3,
+    "median_monthly_bill_rs": 1790,
+    "median_monthly_units_kwh": 282,
+    "discoms": {
+      "UGVCL": 15
+    },
+    "top_vendors": {
+      "Shakti Pumps (I) Ltd": 9,
+      "Rotomag Motor and Controls Pvt. Ltd": 3,
+      "Solex Energy Ltd": 3
+    },
+    "installs_by_year": {
+      "2021": 15
+    },
+    "villages_covered": 11
+  },
+  "AMRELI": {
+    "installations": 35,
+    "female_share": 0.229,
+    "median_pump_hp": 10.0,
+    "pump_hp_mix": {
+      "10.0": 26,
+      "7.5": 8,
+      "5.0": 1
+    },
+    "median_land_acres": 5.9,
+    "median_monthly_bill_rs": 2820,
+    "median_monthly_units_kwh": 507,
+    "discoms": {
+      "PGVCL": 35
+    },
+    "top_vendors": {
+      "JJ PV SOLAR LIMITED": 26,
+      "Rotomag Motor and Controls Pvt. Ltd": 2,
+      "VRG Energy India Pvt. Ltd": 2,
+      "Shakti Pumps (I) Ltd": 2,
+      "Neety Euro Asia Solar Energy": 2
+    },
+    "installs_by_year": {
+      "2021": 6,
+      "2022": 1,
+      "2023": 2,
+      "2024": 7,
+      "2025": 14,
+      "2026": 5
+    },
+    "villages_covered": 17
+  },
+  "ANAND": {
+    "installations": 2,
+    "female_share": 0.0,
+    "median_pump_hp": 5.25,
+    "pump_hp_mix": {
+      "7.5": 1,
+      "3.0": 1
+    },
+    "median_land_acres": 2.0,
+    "median_monthly_bill_rs": 2090,
+    "median_monthly_units_kwh": 320,
+    "discoms": {
+      "MGVCL": 2
+    },
+    "top_vendors": {
+      "Shakti Pumps (I) Ltd": 1,
+      "Premier Energies Pvt. Ltd": 1
+    },
+    "installs_by_year": {
+      "2021": 2
+    },
+    "villages_covered": 2
+  },
+  "ARVALLI": {
+    "installations": 16,
+    "female_share": 0.062,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 16
+    },
+    "median_land_acres": 4.0,
+    "median_monthly_bill_rs": 2885,
+    "median_monthly_units_kwh": 459,
+    "discoms": {
+      "UGVCL": 16
+    },
+    "top_vendors": {
+      "Topsun Energy Limited": 14,
+      "Shakti Pumps (I) Ltd": 2
+    },
+    "installs_by_year": {
+      "2021": 2,
+      "2024": 14
+    },
+    "villages_covered": 10
+  },
+  "BANAS KANTHA": {
+    "installations": 816,
+    "female_share": 0.032,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 800,
+      "5.0": 8,
+      "10.0": 5,
+      "2.0": 3
+    },
+    "median_land_acres": 4.1,
+    "median_monthly_bill_rs": 2485,
+    "median_monthly_units_kwh": 383,
+    "discoms": {
+      "UGVCL": 816
+    },
+    "top_vendors": {
+      "Neety Euro Asia Solar Energy": 473,
+      "JJ PV SOLAR LIMITED": 143,
+      "Uratom Solar India Pvt Ltd": 103,
+      "Topsun Energy Limited": 31,
+      "Shakti Pumps (I) Ltd": 17
+    },
+    "installs_by_year": {
+      "2021": 39,
+      "2022": 35,
+      "2023": 29,
+      "2024": 356,
+      "2025": 187,
+      "2026": 170
+    },
+    "villages_covered": 101
+  },
+  "BHARUCH": {
+    "installations": 75,
+    "female_share": 0.173,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "10.0": 33,
+      "7.5": 29,
+      "2.0": 11,
+      "5.0": 2
+    },
+    "median_land_acres": 5.2,
+    "median_monthly_bill_rs": 2620,
+    "median_monthly_units_kwh": 437,
+    "discoms": {
+      "DGVCL": 75
+    },
+    "top_vendors": {
+      "Kosol Energie Pvt Ltd.": 45,
+      "Australian Premium SolarIndia Pvt Ltd": 11,
+      "Shakti Pumps (I) Ltd": 8,
+      "JJ PV SOLAR LIMITED": 6,
+      "Unique Sun Power LLP": 2
+    },
+    "installs_by_year": {
+      "2021": 10,
+      "2024": 8,
+      "2025": 43,
+      "2026": 14
+    },
+    "villages_covered": 29
+  },
+  "BHAVNAGAR": {
+    "installations": 24,
+    "female_share": 0.125,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 15,
+      "10.0": 5,
+      "5.0": 4
+    },
+    "median_land_acres": 3.9,
+    "median_monthly_bill_rs": 2065,
+    "median_monthly_units_kwh": 331,
+    "discoms": {
+      "PGVCL": 24
+    },
+    "top_vendors": {
+      "Shakti Pumps (I) Ltd": 9,
+      "Rotomag Motor and Controls Pvt. Ltd": 8,
+      "JJ PV SOLAR LIMITED": 4,
+      "Tata Power Solar Systems Ltd": 2,
+      "VTech Sunsystems Private Limited": 1
+    },
+    "installs_by_year": {
+      "2021": 19,
+      "2023": 1,
+      "2025": 2,
+      "2026": 2
+    },
+    "villages_covered": 20
+  },
+  "CHHOTAUDEPUR": {
+    "installations": 265,
+    "female_share": 0.174,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 183,
+      "2.0": 82
+    },
+    "median_land_acres": 2.8,
+    "median_monthly_bill_rs": 1910,
+    "median_monthly_units_kwh": 306,
+    "discoms": {
+      "MGVCL": 265
+    },
+    "top_vendors": {
+      "Australian Premium SolarIndia Pvt Ltd": 155,
+      "KSB LTD": 107,
+      "Nilesh Engineers": 3
+    },
+    "installs_by_year": {
+      "2024": 189,
+      "2025": 59,
+      "2026": 17
+    },
+    "villages_covered": 7
+  },
+  "DANG": {
+    "installations": 1487,
+    "female_share": 0.14,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 1057,
+      "10.0": 344,
+      "2.0": 81,
+      "5.0": 4,
+      "3.0": 1
+    },
+    "median_land_acres": 4.3,
+    "median_monthly_bill_rs": 2760,
+    "median_monthly_units_kwh": 429,
+    "discoms": {
+      "DGVCL": 1487
+    },
+    "top_vendors": {
+      "Unique Sun Power LLP": 735,
+      "Australian Premium SolarIndia Pvt Ltd": 210,
+      "Sahaj Solar Pvt Ltd": 204,
+      "Neety Euro Asia Solar Energy": 141,
+      "Darshinal Electromation": 93
+    },
+    "installs_by_year": {
+      "2021": 2,
+      "2024": 327,
+      "2025": 379,
+      "2026": 779
+    },
+    "villages_covered": 225
+  },
+  "DEVBHUMI DWARKA": {
+    "installations": 1,
+    "female_share": 0.0,
+    "median_pump_hp": 5.0,
+    "pump_hp_mix": {
+      "5.0": 1
+    },
+    "median_land_acres": 3.9,
+    "median_monthly_bill_rs": 430,
+    "median_monthly_units_kwh": 60,
+    "discoms": {
+      "PGVCL": 1
+    },
+    "top_vendors": {
+      "JJ PV SOLAR LIMITED": 1
+    },
+    "installs_by_year": {
+      "2023": 1
+    },
+    "villages_covered": 1
+  },
+  "DOHAD": {
+    "installations": 75,
+    "female_share": 0.08,
+    "median_pump_hp": 3.0,
+    "pump_hp_mix": {
+      "7.5": 23,
+      "3.0": 22,
+      "2.0": 16,
+      "5.0": 14
+    },
+    "median_land_acres": 2.1,
+    "median_monthly_bill_rs": 1650,
+    "median_monthly_units_kwh": 270,
+    "discoms": {
+      "MGVCL": 75
+    },
+    "top_vendors": {
+      "Premier Energies Pvt. Ltd": 37,
+      "Australian Premium SolarIndia Pvt Ltd": 21,
+      "JJ PV SOLAR LIMITED": 11,
+      "Shakti Pumps (I) Ltd": 6
+    },
+    "installs_by_year": {
+      "2021": 43,
+      "2024": 16,
+      "2025": 11,
+      "2026": 5
+    },
+    "villages_covered": 29
+  },
+  "GANDHINAGAR": {
+    "installations": 1,
+    "female_share": 0.0,
+    "median_pump_hp": 10.0,
+    "pump_hp_mix": {
+      "10.0": 1
+    },
+    "median_land_acres": 7.3,
+    "median_monthly_bill_rs": 4890,
+    "median_monthly_units_kwh": 706,
+    "discoms": {
+      "UGVCL": 1
+    },
+    "top_vendors": {
+      "Tata Power Solar Systems Ltd": 1
+    },
+    "installs_by_year": {
+      "2021": 1
+    },
+    "villages_covered": 1
+  },
+  "GIR SOMNATH": {
+    "installations": 287,
+    "female_share": 0.049,
+    "median_pump_hp": 10.0,
+    "pump_hp_mix": {
+      "10.0": 223,
+      "7.5": 61,
+      "5.0": 3
+    },
+    "median_land_acres": 5.6,
+    "median_monthly_bill_rs": 3310,
+    "median_monthly_units_kwh": 492,
+    "discoms": {
+      "PGVCL": 287
+    },
+    "top_vendors": {
+      "JJ PV SOLAR LIMITED": 177,
+      "Neety Euro Asia Solar Energy": 42,
+      "VRG Energy India Pvt. Ltd": 28,
+      "VTech Sunsystems Private Limited": 15,
+      "Silver Consumer Electricals Limited": 10
+    },
+    "installs_by_year": {
+      "2021": 9,
+      "2022": 21,
+      "2023": 73,
+      "2024": 99,
+      "2025": 39,
+      "2026": 46
+    },
+    "villages_covered": 33
+  },
+  "JAMNAGAR": {
+    "installations": 4,
+    "female_share": 0.0,
+    "median_pump_hp": 8.75,
+    "pump_hp_mix": {
+      "7.5": 2,
+      "10.0": 2
+    },
+    "median_land_acres": 5.8,
+    "median_monthly_bill_rs": 3440,
+    "median_monthly_units_kwh": 489,
+    "discoms": {
+      "PGVCL": 4
+    },
+    "top_vendors": {
+      "JJ PV SOLAR LIMITED": 2,
+      "VTech Sunsystems Private Limited": 1,
+      "Neety Euro Asia Solar Energy": 1
+    },
+    "installs_by_year": {
+      "2023": 1,
+      "2024": 1,
+      "2025": 2
+    },
+    "villages_covered": 3
+  },
+  "JUNAGADH": {
+    "installations": 51,
+    "female_share": 0.078,
+    "median_pump_hp": 10.0,
+    "pump_hp_mix": {
+      "10.0": 27,
+      "7.5": 21,
+      "5.0": 3
+    },
+    "median_land_acres": 5.0,
+    "median_monthly_bill_rs": 2350,
+    "median_monthly_units_kwh": 352,
+    "discoms": {
+      "PGVCL": 51
+    },
+    "top_vendors": {
+      "JJ PV SOLAR LIMITED": 37,
+      "Silver Consumer Electricals Limited": 4,
+      "Rotomag Motor and Controls Pvt. Ltd": 3,
+      "Shakti Pumps (I) Ltd": 2,
+      "Neety Euro Asia Solar Energy": 2
+    },
+    "installs_by_year": {
+      "2020": 1,
+      "2021": 5,
+      "2022": 9,
+      "2023": 6,
+      "2024": 12,
+      "2025": 7,
+      "2026": 11
+    },
+    "villages_covered": 19
+  },
+  "KACHCHH": {
+    "installations": 154,
+    "female_share": 0.214,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 72,
+      "10.0": 44,
+      "5.0": 38
+    },
+    "median_land_acres": 4.0,
+    "median_monthly_bill_rs": 2460,
+    "median_monthly_units_kwh": 380,
+    "discoms": {
+      "PGVCL": 154
+    },
+    "top_vendors": {
+      "JJ PV SOLAR LIMITED": 41,
+      "Shakti Pumps (I) Ltd": 34,
+      "Rotomag Motor and Controls Pvt. Ltd": 29,
+      "Neety Euro Asia Solar Energy": 22,
+      "Kosol Energie Pvt Ltd.": 10
+    },
+    "installs_by_year": {
+      "2021": 97,
+      "2022": 15,
+      "2023": 14,
+      "2024": 12,
+      "2025": 2,
+      "2026": 14
+    },
+    "villages_covered": 38
+  },
+  "KHEDA": {
+    "installations": 7,
+    "female_share": 0.0,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 7
+    },
+    "median_land_acres": 2.7,
+    "median_monthly_bill_rs": 3580,
+    "median_monthly_units_kwh": 575,
+    "discoms": {
+      "MGVCL": 7
+    },
+    "top_vendors": {
+      "Shakti Pumps (I) Ltd": 6,
+      "Rotomag Motor and Controls Pvt. Ltd": 1
+    },
+    "installs_by_year": {
+      "2021": 7
+    },
+    "villages_covered": 6
+  },
+  "MAHESANA": {
+    "installations": 5,
+    "female_share": 0.0,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 4,
+      "10.0": 1
+    },
+    "median_land_acres": 6.6,
+    "median_monthly_bill_rs": 6200,
+    "median_monthly_units_kwh": 988,
+    "discoms": {
+      "UGVCL": 5
+    },
+    "top_vendors": {
+      "Shakti Pumps (I) Ltd": 4,
+      "VTech Sunsystems Private Limited": 1
+    },
+    "installs_by_year": {
+      "2021": 4,
+      "2023": 1
+    },
+    "villages_covered": 4
+  },
+  "MORBI": {
+    "installations": 5,
+    "female_share": 0.2,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 4,
+      "10.0": 1
+    },
+    "median_land_acres": 6.1,
+    "median_monthly_bill_rs": 3900,
+    "median_monthly_units_kwh": 509,
+    "discoms": {
+      "PGVCL": 5
+    },
+    "top_vendors": {
+      "JJ PV SOLAR LIMITED": 3,
+      "Shakti Pumps (I) Ltd": 1,
+      "VRG Energy India Pvt. Ltd": 1
+    },
+    "installs_by_year": {
+      "2021": 2,
+      "2023": 1,
+      "2024": 1,
+      "2026": 1
+    },
+    "villages_covered": 5
+  },
+  "Mahisagar": {
+    "installations": 362,
+    "female_share": 0.108,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 274,
+      "10.0": 62,
+      "2.0": 17,
+      "5.0": 9
+    },
+    "median_land_acres": 4.2,
+    "median_monthly_bill_rs": 2480,
+    "median_monthly_units_kwh": 387,
+    "discoms": {
+      "MGVCL": 362
+    },
+    "top_vendors": {
+      "Topsun Energy Limited": 155,
+      "VTech Sunsystems Private Limited": 72,
+      "Solex Energy Ltd": 70,
+      "Australian Premium SolarIndia Pvt Ltd": 55,
+      "KSB LTD": 9
+    },
+    "installs_by_year": {
+      "2021": 1,
+      "2022": 121,
+      "2023": 21,
+      "2024": 128,
+      "2025": 53,
+      "2026": 38
+    },
+    "villages_covered": 44
+  },
+  "NARMADA": {
+    "installations": 14990,
+    "female_share": 0.219,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 12534,
+      "10.0": 2356,
+      "5.0": 99,
+      "2.0": 1
+    },
+    "median_land_acres": 4.3,
+    "median_monthly_bill_rs": 2710,
+    "median_monthly_units_kwh": 425,
+    "discoms": {
+      "DGVCL": 14990
+    },
+    "top_vendors": {
+      "Sahaj Solar Pvt Ltd": 9332,
+      "KSB LTD": 1153,
+      "Unique Sun Power LLP": 1120,
+      "Avi Applicances Pvt Ltd": 981,
+      "Kosol Energie Pvt Ltd.": 528
+    },
+    "installs_by_year": {
+      "2006": 1,
+      "2015": 1,
+      "2016": 1,
+      "2020": 1,
+      "2021": 94,
+      "2022": 1384,
+      "2023": 241,
+      "2024": 3624,
+      "2025": 3061,
+      "2026": 6582
+    },
+    "villages_covered": 181
+  },
+  "NAVSARI": {
+    "installations": 249,
+    "female_share": 0.124,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 189,
+      "10.0": 36,
+      "5.0": 21,
+      "3.0": 3
+    },
+    "median_land_acres": 3.8,
+    "median_monthly_bill_rs": 2610,
+    "median_monthly_units_kwh": 415,
+    "discoms": {
+      "DGVCL": 249
+    },
+    "top_vendors": {
+      "Australian Premium SolarIndia Pvt Ltd": 76,
+      "JJ PV SOLAR LIMITED": 42,
+      "Neety Euro Asia Solar Energy": 40,
+      "Unique Sun Power LLP": 27,
+      "Darshinal Electromation": 18
+    },
+    "installs_by_year": {
+      "2021": 30,
+      "2024": 72,
+      "2025": 25,
+      "2026": 122
+    },
+    "villages_covered": 63
+  },
+  "PANCH MAHALS": {
+    "installations": 13,
+    "female_share": 0.077,
+    "median_pump_hp": 3.0,
+    "pump_hp_mix": {
+      "3.0": 8,
+      "5.0": 4,
+      "7.5": 1
+    },
+    "median_land_acres": 1.9,
+    "median_monthly_bill_rs": 1050,
+    "median_monthly_units_kwh": 170,
+    "discoms": {
+      "MGVCL": 13
+    },
+    "top_vendors": {
+      "Premier Energies Pvt. Ltd": 9,
+      "Rotomag Motor and Controls Pvt. Ltd": 3,
+      "Topsun Energy Limited": 1
+    },
+    "installs_by_year": {
+      "2021": 12,
+      "2024": 1
+    },
+    "villages_covered": 7
+  },
+  "PATAN": {
+    "installations": 1,
+    "female_share": 0.0,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 1
+    },
+    "median_land_acres": 2.2,
+    "median_monthly_bill_rs": 1880,
+    "median_monthly_units_kwh": 344,
+    "discoms": {
+      "UGVCL": 1
+    },
+    "top_vendors": {
+      "Rotomag Motor and Controls Pvt. Ltd": 1
+    },
+    "installs_by_year": {
+      "2021": 1
+    },
+    "villages_covered": 1
+  },
+  "PORBANDAR": {
+    "installations": 1,
+    "female_share": 0.0,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 1
+    },
+    "median_land_acres": 15.7,
+    "median_monthly_bill_rs": 1740,
+    "median_monthly_units_kwh": 262,
+    "discoms": {
+      "PGVCL": 1
+    },
+    "top_vendors": {
+      "JJ PV SOLAR LIMITED": 1
+    },
+    "installs_by_year": {
+      "2022": 1
+    },
+    "villages_covered": 1
+  },
+  "RAJKOT": {
+    "installations": 5,
+    "female_share": 0.8,
+    "median_pump_hp": 10.0,
+    "pump_hp_mix": {
+      "10.0": 3,
+      "7.5": 2
+    },
+    "median_land_acres": 5.4,
+    "median_monthly_bill_rs": 2800,
+    "median_monthly_units_kwh": 387,
+    "discoms": {
+      "PGVCL": 5
+    },
+    "top_vendors": {
+      "JJ PV SOLAR LIMITED": 5
+    },
+    "installs_by_year": {
+      "2022": 3,
+      "2023": 1,
+      "2024": 1
+    },
+    "villages_covered": 3
+  },
+  "SABAR KANTHA": {
+    "installations": 88,
+    "female_share": 0.125,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 86,
+      "2.0": 2
+    },
+    "median_land_acres": 3.8,
+    "median_monthly_bill_rs": 2565,
+    "median_monthly_units_kwh": 413,
+    "discoms": {
+      "UGVCL": 88
+    },
+    "top_vendors": {
+      "Topsun Energy Limited": 45,
+      "DUKE PLASTO TECHNIQUE PRIVATE LIMITED": 14,
+      "JJ PV SOLAR LIMITED": 13,
+      "Australian Premium SolarIndia Pvt Ltd": 10,
+      "Shakti Pumps (I) Ltd": 3
+    },
+    "installs_by_year": {
+      "2021": 3,
+      "2024": 43,
+      "2025": 14,
+      "2026": 28
+    },
+    "villages_covered": 23
+  },
+  "SURAT": {
+    "installations": 31,
+    "female_share": 0.161,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 28,
+      "5.0": 3
+    },
+    "median_land_acres": 3.2,
+    "median_monthly_bill_rs": 1860,
+    "median_monthly_units_kwh": 367,
+    "discoms": {
+      "DGVCL": 31
+    },
+    "top_vendors": {
+      "Shakti Pumps (I) Ltd": 23,
+      "JJ PV SOLAR LIMITED": 3,
+      "KSB LTD": 3,
+      "Premier Energies Pvt. Ltd": 2
+    },
+    "installs_by_year": {
+      "2021": 25,
+      "2024": 6
+    },
+    "villages_covered": 20
+  },
+  "SURENDRANAGAR": {
+    "installations": 18,
+    "female_share": 0.222,
+    "median_pump_hp": 6.25,
+    "pump_hp_mix": {
+      "7.5": 9,
+      "5.0": 5,
+      "3.0": 4
+    },
+    "median_land_acres": 2.5,
+    "median_monthly_bill_rs": 1815,
+    "median_monthly_units_kwh": 271,
+    "discoms": {
+      "PGVCL": 18
+    },
+    "top_vendors": {
+      "Shakti Pumps (I) Ltd": 6,
+      "VTech Sunsystems Private Limited": 5,
+      "JJ PV SOLAR LIMITED": 3,
+      "VRG Energy India Pvt. Ltd": 2,
+      "Rotomag Motor and Controls Pvt. Ltd": 1
+    },
+    "installs_by_year": {
+      "2021": 8,
+      "2023": 6,
+      "2024": 4
+    },
+    "villages_covered": 14
+  },
+  "TAPI": {
+    "installations": 620,
+    "female_share": 0.042,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 418,
+      "10.0": 195,
+      "3.0": 4,
+      "5.0": 3
+    },
+    "median_land_acres": 4.8,
+    "median_monthly_bill_rs": 2965,
+    "median_monthly_units_kwh": 472,
+    "discoms": {
+      "DGVCL": 620
+    },
+    "top_vendors": {
+      "JJ PV SOLAR LIMITED": 163,
+      "Sahaj Solar Pvt Ltd": 148,
+      "Australian Premium SolarIndia Pvt Ltd": 60,
+      "Nilesh Engineers": 57,
+      "Uratom Solar India Pvt Ltd": 52
+    },
+    "installs_by_year": {
+      "2021": 4,
+      "2022": 2,
+      "2024": 160,
+      "2025": 227,
+      "2026": 227
+    },
+    "villages_covered": 63
+  },
+  "VADODARA": {
+    "installations": 5,
+    "female_share": 0.6,
+    "median_pump_hp": 5.0,
+    "pump_hp_mix": {
+      "5.0": 2,
+      "7.5": 1,
+      "10.0": 1,
+      "2.0": 1
+    },
+    "median_land_acres": 3.6,
+    "median_monthly_bill_rs": 1680,
+    "median_monthly_units_kwh": 253,
+    "discoms": {
+      "MGVCL": 5
+    },
+    "top_vendors": {
+      "Rotomag Motor and Controls Pvt. Ltd": 3,
+      "Solex Energy Ltd": 1,
+      "Australian Premium SolarIndia Pvt Ltd": 1
+    },
+    "installs_by_year": {
+      "2021": 4,
+      "2024": 1
+    },
+    "villages_covered": 4
+  },
+  "VALSAD": {
+    "installations": 3084,
+    "female_share": 0.111,
+    "median_pump_hp": 7.5,
+    "pump_hp_mix": {
+      "7.5": 1589,
+      "10.0": 1416,
+      "2.0": 53,
+      "5.0": 16,
+      "3.0": 10
+    },
+    "median_land_acres": 4.9,
+    "median_monthly_bill_rs": 2930,
+    "median_monthly_units_kwh": 460,
+    "discoms": {
+      "DGVCL": 3084
+    },
+    "top_vendors": {
+      "JJ PV SOLAR LIMITED": 1147,
+      "Uratom Solar India Pvt Ltd": 870,
+      "Australian Premium SolarIndia Pvt Ltd": 264,
+      "Prime Tech Industries": 206,
+      "KSB LTD": 161
+    },
+    "installs_by_year": {
+      "2021": 12,
+      "2023": 1,
+      "2024": 449,
+      "2025": 970,
+      "2026": 1652
+    },
+    "villages_covered": 177
+  }
+}
