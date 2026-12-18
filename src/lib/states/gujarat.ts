@@ -42,6 +42,9 @@ export const gujarat: StateConfig = {
     AHMEDABAD: "UGVCL",
   },
 
+  // Every other Gujarat district already appears in the installation records.
+  extraDistricts: ["BOTAD"],
+
   pumpCostByHp: { 2: 120000, 3: 155000, 5: 230000, 7.5: 310000, 10: 395000 },
 
   subsidy: {

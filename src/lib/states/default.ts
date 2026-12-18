@@ -21,6 +21,7 @@ export const defaultState: StateConfig = {
 
   discoms: [],
   districtDiscom: {},
+  extraDistricts: [],
 
   pumpCostByHp: { 2: 125000, 3: 160000, 5: 240000, 7.5: 320000, 10: 410000 },
 

@@ -7,8 +7,14 @@ export type StateConfig = {
   verified: boolean;
   nodalAgency: { name: string; fullName: string; url: string };
   discoms: Discom[];
-  /** District (upper case) -> DISCOM code. Partial; unknown districts return null. */
+  /**
+   * District (upper case) -> DISCOM code, for LOOKUP only.
+   * Deliberately contains spelling aliases (KACHCHH/KUTCH, DOHAD/DAHOD) so a
+   * lookup succeeds whichever spelling arrives. Never render this as a list.
+   */
   districtDiscom: Record<string, string>;
+  /** Districts to OFFER that have no installation records of their own. */
+  extraDistricts: string[];
   /** Benchmark installed cost by pump HP, in rupees. */
   pumpCostByHp: Record<number, number>;
   subsidy: {
